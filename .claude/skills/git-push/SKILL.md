@@ -42,10 +42,14 @@ Example: `feat: group homepage courses by level`
    project's `.claude/hooks/block-env-exposure.js`, which will already
    block any attempt to stage it) got swept in.
 
-3. **Ask the developer for the commit message.** Use `AskUserQuestion`
-   (free-text "Other" answer, or a plain custom prompt) to get their
-   summary text. Do not pre-fill it with a guess and ask them to
-   confirm — ask for the wording itself.
+3. **Ask the developer for the commit message, as an open question with
+   no candidate wording.** Do not use `AskUserQuestion` with
+   Claude-written option labels for this — selecting a pre-written
+   option is Claude authoring the message, not the developer. Ask a
+   plain open question in chat ("What should the commit message say?")
+   and wait for their actual typed words. `AskUserQuestion` is fine
+   only for the prefix choice (step below), never for the summary text
+   itself.
 
    - If what they give you already starts with a valid prefix (e.g.
      "feat: add X"), use it as-is.
