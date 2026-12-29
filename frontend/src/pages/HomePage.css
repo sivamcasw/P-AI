@@ -240,6 +240,9 @@
 .home .section-head p { max-width: 44ch; color: var(--text-muted); font-size: 1rem; line-height: 1.6; }
 
 /* ---------- COURSES ---------- */
+.home .level-group + .level-group { margin-top: clamp(2.8rem, 5vw, 4rem); }
+.home .level-heading { margin-bottom: 1.2rem; }
+.home .level-heading .level-pill { font-size: 0.8rem; padding: 0.4rem 0.9rem; }
 .home .course-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
 .home .course-card {
   background: var(--ink-raised);
