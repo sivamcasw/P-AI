@@ -1,13 +1,18 @@
 ---
 name: git-push
-description: Commit and push the current changes in the P-AI repo, enforcing a conventional-commit type prefix (feat/fix/docs/refactor/test/chore/style/perf/build/ci) on every commit message. Use when asked to push, commit and push, or ship the current changes to Git.
+description: Commit and push the current changes in the P-AI repo. The commit message's summary text must come from the developer (ask for it, never invent it), prefixed with a conventional-commit type (feat/fix/docs/refactor/test/chore/style/perf/build/ci). Use when asked to push, commit and push, or ship the current changes to Git.
 ---
 
-# Git push — conventional-commit prefix required
+# Git push — developer writes the message, prefix is required
 
-Every commit made through this skill, and every commit this skill
-pushes, must have its subject line start with one of these prefixes,
-followed by `: ` and an imperative, lower-case summary:
+The commit summary text is never invented by Claude. **Always ask the
+developer for it first**, using `AskUserQuestion` (or a direct question
+if that tool isn't available) — something like: "What should the
+commit message say?" Do this even if the change set is small or the
+intent seems obvious from the diff.
+
+Once you have their wording, the subject line must start with one of
+these prefixes, followed by `: `:
 
 | Prefix | Use for |
 |---|---|
@@ -37,16 +42,21 @@ Example: `feat: group homepage courses by level`
    project's `.claude/hooks/block-env-exposure.js`, which will already
    block any attempt to stage it) got swept in.
 
-3. **Pick the prefix** from the table above based on the dominant
-   nature of the change. If a change set spans multiple concerns
-   (e.g. a feature plus incidental cleanup), pick the prefix for the
-   change's primary intent — don't split a single logical change into
-   multiple commits just to give each its own prefix unless the user
-   asked for separate commits.
+3. **Ask the developer for the commit message.** Use `AskUserQuestion`
+   (free-text "Other" answer, or a plain custom prompt) to get their
+   summary text. Do not pre-fill it with a guess and ask them to
+   confirm — ask for the wording itself.
 
-4. **Commit with a HEREDOC**, message formatted as `<prefix>: <summary>`,
-   optionally with a short body explaining *why* (not *what* — the diff
-   already shows what). Example:
+   - If what they give you already starts with a valid prefix (e.g.
+     "feat: add X"), use it as-is.
+   - If it doesn't, ask them which prefix fits (feat/fix/docs/refactor/
+     test/chore/style/perf/build/ci) rather than silently picking one
+     for them, then combine: `<prefix>: <their summary>`.
+
+4. **Commit with a HEREDOC**, message formatted as `<prefix>: <summary
+   from the developer>`, optionally with a short body — only if the
+   developer gave one, or to explain *why* in their own words, never
+   invented commentary. Example:
 
    ```bash
    git commit -m "$(cat <<'EOF'
@@ -57,9 +67,11 @@ Example: `feat: group homepage courses by level`
    )"
    ```
 
-   If the commit message you're about to use does **not** start with
-   one of the valid prefixes, stop and fix it before committing — never
-   let an unprefixed commit through this skill.
+   If the resulting message does **not** start with one of the valid
+   prefixes, stop and fix it before committing — never let an
+   unprefixed commit through this skill. (A repo-wide hook,
+   `.claude/hooks/require-commit-prefix.js`, also blocks this at the
+   tool level regardless of this skill.)
 
 5. **Confirm before pushing.** Run `git status` once more to confirm
    the working tree matches what was intended, then `git push` (no
