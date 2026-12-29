@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "defaultMode": "plan"
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .claude/hooks/block-env-exposure.js",
+            "statusMessage": "Checking for .env exposure..."
+          }
+        ]
+      }
+    ]
+  }
+}
