@@ -11,6 +11,11 @@
             "type": "command",
             "command": "node .claude/hooks/block-env-exposure.js",
             "statusMessage": "Checking for .env exposure..."
+          },
+          {
+            "type": "command",
+            "command": "node .claude/hooks/require-commit-prefix.js",
+            "statusMessage": "Checking commit message prefix..."
           }
         ]
       }
